@@ -31,20 +31,20 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Install Gradle 8.11.1
+      - name: Install Gradle 8.13
         run: |
           set -e
           mkdir -p "$RUNNER_TEMP/gradle"
-          curl -fsSL -o "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-8.11.1-bin.zip
+          curl -fsSL -o "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-8.13-bin.zip
           unzip -qo "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP/gradle"
-          "$RUNNER_TEMP/gradle/gradle-8.11.1/bin/gradle" -v
+          "$RUNNER_TEMP/gradle/gradle-8.13/bin/gradle" -v
 
       - name: Generate Wrapper & Build APK
         run: |
           set -e
-          GRADLE_BIN="$RUNNER_TEMP/gradle/gradle-8.11.1/bin/gradle"
+          GRADLE_BIN="$RUNNER_TEMP/gradle/gradle-8.13/bin/gradle"
           if [ ! -f gradlew ]; then
-            "$GRADLE_BIN" wrapper --gradle-version 8.11.1 --distribution-type bin
+            "$GRADLE_BIN" wrapper --gradle-version 8.13 --distribution-type bin
           fi
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
