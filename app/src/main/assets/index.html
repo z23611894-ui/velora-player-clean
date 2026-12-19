@@ -132,5 +132,7 @@
   <div id="confirmOverlay" class="dialog-overlay hidden"><div class="dialog-card"><h3 id="confirmTitle">تأكيد العملية</h3><p id="confirmText">هل تريد المتابعة؟</p><div class="dialog-actions"><button id="confirmCancel" class="outline-button">إلغاء</button><button id="confirmOk" class="gold-button">متابعة</button></div></div></div>
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
+<button id="jumpTopBtn" class="list-jump-fab list-jump-top" type="button" aria-label="top" onclick="document.getElementById('audioList')?.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'})">&#9650;</button>
+<button id="jumpBottomBtn" class="list-jump-fab list-jump-bottom" type="button" aria-label="bottom" onclick="const el=document.getElementById('audioList');if(el)el.scrollTo({top:el.scrollHeight,behavior:'smooth'});window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">&#9660;</button>
 </body>
 </html>
