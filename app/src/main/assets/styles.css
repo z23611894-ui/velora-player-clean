@@ -526,3 +526,53 @@ body, .screen, .player-screen {
 .row-menu button.danger {
   color: #ff8fa3 !important;
 }
+
+/* === Final Fix: Match app.js show/hide (.hidden) logic === */
+.screen {
+  display: flex !important;
+  flex-direction: column !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 14px 14px 96px 14px !important;
+}
+
+.screen.hidden {
+  display: none !important;
+}
+
+#playerScreen:not(.hidden) {
+  z-index: 30 !important;
+  padding-bottom: 90px !important;
+}
+
+#trashScreen:not(.hidden) {
+  z-index: 30 !important;
+}
+
+/* === EXACT MATCH for app.js:160 (.active) === */
+.screen {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 14px 14px 96px 14px !important;
+}
+
+.screen.active {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#playerScreen.active {
+  z-index: 30 !important;
+  padding-bottom: 90px !important;
+}
+
+#trashScreen.active {
+  z-index: 30 !important;
+}
