@@ -297,3 +297,97 @@ html, body, .app-shell {
 #miniPlayer:not(.hidden) {
   animation: veloraFloat 3.2s ease-in-out infinite;
 }
+
+/* === Velora Royal Theme (Golden / Silver / Copper / Royal Purple - Safe Append) === */
+:root {
+  --bg-deep: #0b0e1f;
+  --bg-navy: #171433;
+  --glass-bg: rgba(26, 22, 52, 0.76);
+  --glass-border: rgba(228, 233, 242, 0.34);
+  --copper: #cf7d52;
+  --copper-bright: #e7a47e;
+  --gold: #f0ca75;
+  --gold-warm: #ffd86b;
+  --silver: #e4e9f2;
+  --cyan: #e4e9f2;
+  --purple: #6b3fa0;
+  --text-main: #f8f9fc;
+  --text-muted: #b0b9d1;
+}
+
+/* خلفية ملكية متوازنة */
+body, .screen, .player-screen {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(128, 72, 196, 0.34), transparent 48%),
+    radial-gradient(circle at 82% 38%, rgba(240, 202, 117, 0.16), transparent 44%),
+    radial-gradient(circle at 18% 58%, rgba(207, 125, 82, 0.20), transparent 48%),
+    linear-gradient(180deg, #1d143b 0%, #161530 48%, #0c1022 100%) !important;
+}
+
+/* بطاقة الغلاف */
+.cover-card, .player-screen .cover-card {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 216, 107, 0.24), transparent 52%),
+    linear-gradient(160deg, rgba(44, 30, 78, 0.94), rgba(18, 21, 46, 0.97)) !important;
+  border: 1.5px solid rgba(240, 202, 117, 0.52) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(107, 63, 160, 0.26) !important;
+}
+
+/* الموجات الصوتية بتدرج ذهبي - فضي - نحاسي - بنفسجي */
+.waveform {
+  background: linear-gradient(90deg, var(--gold), var(--silver), var(--copper), var(--purple)) !important;
+}
+
+/* شريط التمرير المعدني بإطار فضي */
+.seek-slider, .gold-slider, input[type="range"] {
+  border: 1.5px solid rgba(228, 233, 242, 0.58) !important;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--silver) 30%, var(--copper) 60%, var(--purple) 100%) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), 0 0 12px rgba(107, 63, 160, 0.28) !important;
+}
+.seek-slider::-webkit-slider-thumb, .gold-slider::-webkit-slider-thumb {
+  background: linear-gradient(145deg, #ffffff 0%, var(--silver) 35%, var(--gold) 70%, var(--copper) 100%) !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 14px rgba(240, 202, 117, 0.85) !important;
+}
+
+/* أزرار التحكم الخمسة مع توهج أصفر ذهبي ناعم في الوسط فقط */
+.transport, .icon-button, .small-tool, .repeat-button {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 216, 107, 0.34) 0%, rgba(207, 125, 82, 0.14) 38%, transparent 66%),
+    linear-gradient(145deg, #2d2352 0%, #4a2d54 50%, #1d2144 100%) !important;
+  border-color: rgba(228, 233, 242, 0.50) !important;
+  color: #f8f9fc !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 216, 107, 0.18) !important;
+}
+
+/* زر التشغيل الأوسط */
+.transport.play-main, #playPauseBtn {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 224, 120, 0.50) 0%, rgba(240, 202, 117, 0.22) 38%, transparent 64%),
+    linear-gradient(135deg, #f0ca75 0%, #cf7d52 38%, #6b3fa0 78%, #262b58 100%) !important;
+  border: 2px solid rgba(244, 247, 252, 0.82) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(107, 63, 160, 0.50), inset 0 0 14px rgba(255, 216, 107, 0.28) !important;
+}
+
+/* صف أدوات المشغل السفلية (كتم الصوت، الإعدادات، المفضلة، النوم، ملء الشاشة) */
+.footer-action {
+  color: var(--silver) !important;
+}
+.footer-action span {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 216, 107, 0.28), transparent 68%),
+    linear-gradient(145deg, rgba(44, 34, 78, 0.86), rgba(22, 24, 52, 0.92)) !important;
+  border: 1px solid rgba(228, 233, 242, 0.28) !important;
+  border-radius: 12px !important;
+  color: var(--gold) !important;
+}
+
+/* شريط التنقل السفلي */
+.bottom-nav, #bottomNav {
+  background: rgba(16, 14, 36, 0.94) !important;
+  border-top: 1px solid rgba(240, 202, 117, 0.35) !important;
+}
+.nav-item.active, .tab.active {
+  color: var(--gold) !important;
+}
