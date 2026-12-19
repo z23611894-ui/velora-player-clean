@@ -25,17 +25,24 @@ jobs:
       - name: Install Android SDK
         run: |
           mkdir -p "$ANDROID_HOME/cmdline-tools"
-          curl -sSL -o /tmp/cmdlinetools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
-          unzip -q /tmp/cmdlinetools.zip -d /tmp/cmdlinetools
+          curl -fsSL -o /tmp/cmdlinetools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -qo /tmp/cmdlinetools.zip -d /tmp/cmdlinetools
           mv /tmp/cmdlinetools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Install Gradle 8.11.1 & Build APK
+      - name: Install Gradle 8.11.1
         run: |
-          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.11.1-bin.zip
-          unzip -q /tmp/gradle.zip -d /opt/gradle
-          GRADLE_BIN="/opt/gradle/gradle-8.11.1/bin/gradle"
+          set -e
+          mkdir -p "$RUNNER_TEMP/gradle"
+          curl -fsSL -o "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-8.11.1-bin.zip
+          unzip -qo "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP/gradle"
+          "$RUNNER_TEMP/gradle/gradle-8.11.1/bin/gradle" -v
+
+      - name: Generate Wrapper & Build APK
+        run: |
+          set -e
+          GRADLE_BIN="$RUNNER_TEMP/gradle/gradle-8.11.1/bin/gradle"
           if [ ! -f gradlew ]; then
             "$GRADLE_BIN" wrapper --gradle-version 8.11.1 --distribution-type bin
           fi
