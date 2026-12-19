@@ -391,3 +391,138 @@ body, .screen, .player-screen {
 .nav-item.active, .tab.active {
   color: var(--gold) !important;
 }
+
+/* === Fix White Boxes & Style Real Audio Rows from app.js === */
+.audio-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, rgba(35, 33, 64, 0.92), rgba(20, 24, 48, 0.94)) !important;
+  border: 1px solid rgba(224, 159, 125, 0.28) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  color: #f8f9fc !important;
+}
+
+.audio-row.current {
+  border-color: #f0ca75 !important;
+  background: linear-gradient(135deg, rgba(107, 63, 160, 0.34), rgba(207, 125, 82, 0.22), rgba(22, 24, 52, 0.96)) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(240, 202, 117, 0.28) !important;
+}
+
+.track-icon {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 20px !important;
+  color: #ffffff !important;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 216, 107, 0.50) 0%, rgba(214, 118, 72, 0.42) 34%, rgba(107, 63, 160, 0.18) 60%, rgba(22, 26, 52, 0.96) 82%) !important;
+  border: 1px solid rgba(240, 202, 117, 0.52) !important;
+  box-shadow: inset 0 0 14px rgba(255, 216, 107, 0.24), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+.track-info {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+/* إزالة الخلفية البيضاء الافتراضية من زر العنوان */
+.track-title {
+  all: unset !important;
+  display: block !important;
+  width: 100% !important;
+  text-align: right !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #f8f9fc !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  cursor: pointer !important;
+}
+
+.track-meta-line {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  font-size: 11px !important;
+  color: #b0b9d1 !important;
+}
+
+.resume-chip {
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  background: rgba(200, 125, 85, 0.22) !important;
+  border: 1px solid rgba(240, 202, 117, 0.48) !important;
+  color: #f8e8de !important;
+}
+
+/* إزالة الخلفية البيضاء من زر الثلاث نقاط */
+.row-menu-wrap {
+  position: relative !important;
+}
+
+.row-menu-button {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(228, 233, 242, 0.26) !important;
+  color: #f0ca75 !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+}
+
+.row-menu {
+  position: absolute !important;
+  left: 0 !important;
+  top: 42px !important;
+  z-index: 40 !important;
+  min-width: 140px !important;
+  padding: 6px !important;
+  border-radius: 14px !important;
+  background: #181730 !important;
+  border: 1px solid rgba(240, 202, 117, 0.48) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.row-menu.hidden {
+  display: none !important;
+}
+
+.row-menu button {
+  all: unset !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #f8f9fc !important;
+  text-align: right !important;
+  cursor: pointer !important;
+}
+
+.row-menu button:active {
+  background: rgba(240, 202, 117, 0.18) !important;
+}
+
+.row-menu button.danger {
+  color: #ff8fa3 !important;
+}
