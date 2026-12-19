@@ -31,16 +31,16 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Setup Gradle Wrapper
+      - name: Install Gradle 8.11.1 & Build APK
         run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug --stacktrace
-          else
-            gradle wrapper --gradle-version 8.11.1 --distribution-type bin
-            chmod +x gradlew
-            ./gradlew assembleDebug --stacktrace
+          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.11.1-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt/gradle
+          GRADLE_BIN="/opt/gradle/gradle-8.11.1/bin/gradle"
+          if [ ! -f gradlew ]; then
+            "$GRADLE_BIN" wrapper --gradle-version 8.11.1 --distribution-type bin
           fi
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
