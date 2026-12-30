@@ -1369,3 +1369,402 @@ audio,
   pointer-events: auto !important;
 }
 
+
+
+/* ==========================================================
+   VELORA LUXURY NAVY COPPER REFINEMENT
+   ========================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #07090e;
+  --panel: #0e121b;
+  --panel2: #0f1420;
+  --navy: #0d111a;
+  --navy2: #151c2a;
+  --orange: #a96b35;
+  --orange-light: #d99b52;
+  --orange-dark: #5a3016;
+  --gold: #e8cf9b;
+  --text: #f4f4f6;
+  --muted: #9ba3b4;
+  --line: rgba(255,255,255,.08);
+  --glass: rgba(13,17,26,.97);
+}
+
+html, body,
+.app-shell {
+  background: #07090e !important;
+  color: #f4f4f6;
+}
+
+.app-shell {
+  background: #07090e !important;
+}
+
+.topbar {
+  background: rgba(7,9,14,.98) !important;
+  border-bottom: 1px solid rgba(215,150,76,.18) !important;
+}
+
+.brand-mark,
+.hero-orb {
+  background: linear-gradient(145deg,#d7964c 0%,#9b5b2a 55%,#5b3117 100%) !important;
+  color: #fff !important;
+  border: 1px solid rgba(232,207,155,.24) !important;
+  box-shadow: 0 4px 13px rgba(0,0,0,.35) !important;
+}
+
+.icon-button,
+.small-tool,
+.back-button,
+.close-button {
+  background: #0d111a !important;
+  color: #e8cf9b !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  box-shadow: none !important;
+}
+
+.screen {
+  background: #07090e !important;
+}
+
+/* أدوات المكتبة تبقى ظاهرة أثناء تصفح القائمة */
+#libraryScreen .library-sticky {
+  position: sticky;
+  top: calc(62px + env(safe-area-inset-top,0px));
+  z-index: 75;
+  flex: 0 0 auto;
+  margin: 0 -12px;
+  padding: 0 12px 8px;
+  background: #07090e;
+  border-bottom: 1px solid rgba(255,255,255,.045);
+}
+
+#libraryScreen .headline-row {
+  margin-bottom: 8px;
+}
+
+#libraryScreen .eyebrow,
+#libraryScreen .search-icon,
+#libraryScreen .clear-search {
+  color: #e8cf9b !important;
+}
+
+.search-wrap,
+.sort-wrap select {
+  background: #0d111a !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  box-shadow: none !important;
+}
+
+.search-wrap input {
+  color: #f4f4f6 !important;
+}
+
+.search-wrap input::placeholder {
+  color: #858fa2 !important;
+}
+
+.sort-wrap {
+  color: #9ba3b4 !important;
+}
+
+.sort-wrap select {
+  color: #e8cf9b !important;
+}
+
+/* بطاقات المقاطع */
+#libraryScreen .audio-row,
+#trashScreen .audio-row,
+#summaryScreen .audio-row {
+  background: #0e121b !important;
+  border: 1px solid rgba(255,255,255,.06) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18) !important;
+}
+
+.audio-row.current {
+  background: #111827 !important;
+  border-color: rgba(215,150,76,.38) !important;
+}
+
+.track-title {
+  color: #f4f4f6 !important;
+}
+
+.track-meta-line,
+.track-subtitle,
+.subline {
+  color: #9ba3b4 !important;
+}
+
+.resume-chip {
+  color: #d8c49e !important;
+  background: #1c2230 !important;
+  border: 1px solid rgba(255,255,255,.06) !important;
+}
+
+/* أيقونة الموسيقى وزر القائمة */
+#libraryScreen .track-icon,
+#trashScreen .track-icon {
+  background: linear-gradient(145deg,#d7964c 0%,#9b5b2a 55%,#5b3117 100%) !important;
+  color: #fff !important;
+  border: 1px solid rgba(232,207,155,.2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.22) !important;
+}
+
+.row-menu-button {
+  background: linear-gradient(145deg,#d99b52 0%,#9a5a28 55%,#5a3016 100%) !important;
+  color: #fff !important;
+  border: 1px solid rgba(232,207,155,.22) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.24) !important;
+}
+
+.row-menu {
+  background: #0f1420 !important;
+  border: 1px solid rgba(215,150,76,.3) !important;
+}
+
+.row-menu button:active {
+  background: rgba(215,150,76,.14) !important;
+}
+
+/* زر متابعة آخر مقطع: مستقل عن زر متابعة الملخصات */
+#resumeLastTrackBar {
+  display: flex;
+  position: relative;
+  width: 100%;
+  margin: 7px 0 2px;
+  padding: 0;
+  z-index: 2;
+}
+
+#resumeLastTrackBtn {
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 12px;
+  color: #f3dfbd !important;
+  background: linear-gradient(100deg,#171b24,#211a15 55%,#171b24) !important;
+  border: 1px solid rgba(215,150,76,.34) !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.2) !important;
+  font-size: 12px;
+}
+
+/* أزرار السابق والتالي والتشغيل والتقديم والرجوع */
+.transport {
+  color: #e8cf9b !important;
+  background: #0e121b !important;
+  border: 1px solid rgba(215,150,76,.2) !important;
+  box-shadow: none !important;
+}
+
+.transport-disc {
+  color: #f0d4a2 !important;
+  background: linear-gradient(145deg,#d7964c 0%,#9b5b2a 55%,#5b3117 100%) !important;
+  border: 1px solid rgba(232,207,155,.2) !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.24) !important;
+}
+
+.transport.play-main,
+#playPauseBtn {
+  color: #fff !important;
+  background: linear-gradient(145deg,#d99b52 0%,#9a5a28 55%,#5a3016 100%) !important;
+  border: 1px solid rgba(232,207,155,.35) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25) !important;
+}
+
+#playPauseBtn .transport-disc {
+  color: #fff !important;
+  background: rgba(20,17,15,.32) !important;
+}
+
+.time-jump-toggle,
+.repeat-button {
+  color: #e8cf9b !important;
+  background: #0e121b !important;
+  border: 1px solid rgba(215,150,76,.25) !important;
+}
+
+#seekSlider {
+  background: linear-gradient(90deg,#5b3117 0%,#b8793c 55%,#d9b77c 100%) !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.7) !important;
+}
+
+#seekSlider::-webkit-slider-thumb {
+  background: linear-gradient(145deg,#e8cf9b,#a96b35) !important;
+  border: 2px solid #f0dfbd !important;
+  box-shadow: 0 0 7px rgba(215,150,76,.2) !important;
+}
+
+#seekSlider::-moz-range-thumb {
+  background: #b8793c !important;
+  border: 2px solid #e8cf9b !important;
+}
+
+/* شريط التنقل: خمسة تبويبات */
+.bottom-nav {
+  grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+  gap: 3px !important;
+  background: #090c12 !important;
+  border-top: 1px solid rgba(255,255,255,.06) !important;
+}
+
+.nav-item {
+  color: #8e96a8 !important;
+}
+
+.nav-item span {
+  color: #aeb6c6 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+.nav-item.active {
+  color: #e8cf9b !important;
+}
+
+.nav-item.active span {
+  color: #fff !important;
+  background: linear-gradient(145deg,#d99b52 0%,#9a5a28 55%,#5a3016 100%) !important;
+  border: 1px solid rgba(232,207,155,.2) !important;
+}
+
+/* المشغل المصغر: بطاقة أفقية بدل الدائرة */
+.mini-player {
+  position: fixed !important;
+  z-index: 90 !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: calc(70px + env(safe-area-inset-bottom,0px)) !important;
+  width: auto !important;
+  height: 58px !important;
+  min-height: 58px;
+  padding: 5px 9px 8px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 16px !important;
+  background: #0f1420 !important;
+  border: 1px solid rgba(215,150,76,.28) !important;
+  box-shadow: 0 7px 22px rgba(0,0,0,.4) !important;
+}
+
+.mini-mark {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(145deg,#d7964c 0%,#9b5b2a 55%,#5b3117 100%);
+  font-size: 17px;
+}
+
+.mini-player .mini-info {
+  display: flex !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 2px 3px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  text-align: right;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  color: #f4f4f6;
+}
+
+.mini-info b,
+.mini-info small {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-info b {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mini-info small {
+  color: #9ba3b4;
+  font-size: 9px;
+}
+
+.mini-controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mini-controls button {
+  width: 30px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 9px;
+  color: #e8cf9b;
+  background: #171d29;
+  border: 1px solid rgba(215,150,76,.16);
+  font-size: 14px;
+}
+
+.mini-controls .mini-play {
+  width: 35px;
+  height: 35px;
+  color: #fff;
+  background: linear-gradient(145deg,#d99b52 0%,#9a5a28 55%,#5a3016 100%);
+  border: 1px solid rgba(232,207,155,.25);
+  font-size: 16px;
+}
+
+.mini-meter {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  display: block !important;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgba(255,255,255,.07);
+}
+
+.mini-meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,#8a4d22,#d99b52,#e8cf9b);
+}
+
+/* مساحة أسفل القائمة كي لا يغطيها المشغل المصغر */
+#libraryScreen {
+  padding-bottom: calc(150px + env(safe-area-inset-bottom,0px)) !important;
+}
+
+#libraryScreen .audio-list {
+  scrollbar-color: #8a542c #101520 !important;
+}
+
+#libraryScreen .audio-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#d99b52,#5a3016) !important;
+}
+
