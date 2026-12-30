@@ -1841,3 +1841,21 @@ body, .screen, #foldersScreen, #summaryScreen, #libraryScreen, #playerScreen {
   white-space: nowrap;
   font-size: 13px;
 }
+
+/* === Hide Library Top Title & Keep Touch Clean === */
+#libraryScreen .subpage-heading,
+#libraryScreen .library-title,
+#libraryScreen .eyebrow {
+  display: none !important;
+}
+#libraryScreen .topbar {
+  min-height: 44px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.sheet, .dialog-card, .modal, .overlay {
+  pointer-events: none;
+}
+.sheet.open, .sheet.active, .dialog-card.open, .dialog-card.active, .modal.open, .overlay.active {
+  pointer-events: auto;
+}
