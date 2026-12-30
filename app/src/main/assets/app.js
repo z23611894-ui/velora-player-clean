@@ -102,7 +102,43 @@
       add('تعديل الاسم',()=>openRename(track));
       add('حذف إلى السلة',()=>confirmAction('نقل إلى السلة','سيختفي المقطع من المكتبة ويتوقف فوراً إذا كان هو المقطع المشغّل. يمكن استعادته من السلة.',()=>bridge('moveToTrash',track.uri)),true);
     }
-    menuButton.addEventListener('click',(event)=>{event.stopPropagation();document.querySelectorAll('.row-menu').forEach(m=>{if(m!==menu)m.classList.add('hidden');});menu.classList.toggle('hidden');});
+    menuButton.addEventListener('click',(event)=>{
+      event.preventDefault();
+      event.stopPropagation();
+
+      const wasOpen = !menu.classList.contains('hidden');
+
+      document.querySelectorAll('.row-menu').forEach(m=>{
+        m.classList.add('hidden');
+      });
+
+      if (wasOpen) return;
+
+      const rect = menuButton.getBoundingClientRect();
+      const menuWidth = Math.min(190, window.innerWidth - 16);
+      const menuHeight = Math.min(menu.scrollHeight || 240, window.innerHeight - 24);
+
+      let left = Math.max(8, Math.min(
+        rect.right - menuWidth,
+        window.innerWidth - menuWidth - 8
+      ));
+
+      let top = rect.bottom + 6;
+      if (top + menuHeight > window.innerHeight - 8) {
+        top = Math.max(8, rect.top - menuHeight - 6);
+      }
+
+      menu.style.position = 'fixed';
+      menu.style.left = left + 'px';
+      menu.style.right = 'auto';
+      menu.style.top = top + 'px';
+      menu.style.width = menuWidth + 'px';
+      menu.style.maxHeight = Math.max(100, window.innerHeight - top - 8) + 'px';
+      menu.style.overflowY = 'auto';
+      menu.style.zIndex = '9999';
+
+      menu.classList.remove('hidden');
+    });
     menuWrap.append(menuButton,menu);
     row.append(icon,info,menuWrap);
     return row;
@@ -157,6 +193,7 @@
   function renderScreen(screen) {
     if(screen!=='playerScreen' && state.fullscreen){state.fullscreen=false;bridge('setFullScreen',false);$('fullscreenBtn').classList.remove('active');}
     state.screen=screen;
+    document.querySelector('.app-shell')?.classList.toggle('player-open', screen==='playerScreen');
     ['libraryScreen','playerScreen','trashScreen'].forEach(id=>$(id).classList.toggle('active',id===screen));
     document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.classList.toggle('active',b.dataset.screen===screen));
     $('bottomNav').classList.toggle('hidden',screen==='playerScreen' && window.innerHeight<540);
