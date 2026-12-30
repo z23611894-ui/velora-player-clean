@@ -1212,3 +1212,73 @@ button {
     padding: 7px;
   }
 }
+
+/* Velora: bright orange gradient theme */
+:root {
+  --velora-orange-top: #ff9b55;
+  --velora-orange-mid: #ff741f;
+  --velora-orange-bottom: #f4510b;
+}
+
+.mini-player,
+#summaryResumeBar,
+.summary-resume,
+.resume-last-track {
+  background: linear-gradient(
+    180deg,
+    #ff9b55 0%,
+    #ff741f 48%,
+    #f4510b 100%
+  ) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+button.active,
+.nav-item.active,
+.library-tab.active,
+.tool-button.active {
+  background: linear-gradient(
+    180deg,
+    #ff9b55,
+    #f4510b
+  ) !important;
+  color: #fff !important;
+}
+
+button,
+.tool-button,
+.nav-item {
+  transition: background .18s ease, color .18s ease;
+}
+
+
+/* Independent summaries screen */
+#summaryScreen {
+  padding-bottom: 110px;
+}
+.summary-resume-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,116,31,.10);
+  border: 1px solid rgba(255,140,70,.28);
+}
+.summary-resume-panel button {
+  background: linear-gradient(180deg,#ff9b55,#ff741f 52%,#f4510b);
+  color: #fff;
+  border: 0;
+  border-radius: 14px;
+  padding: 13px;
+  font-weight: 800;
+}
+.summary-resume-panel button:disabled {
+  opacity: .45;
+}
+#summaryResumeTitle {
+  color: #ffd0ad;
+  font-size: 12px;
+}

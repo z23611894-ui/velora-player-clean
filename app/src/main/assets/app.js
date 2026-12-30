@@ -4,6 +4,7 @@
   const state = {
     tracks: [], trash: [], currentUri: null, positionMs: 0, durationMs: 0,
     playing: false, ready: false, speed: 1, pitch: 1, repeatOne: false,
+    summaryLastUri: null, summaryPositionMs: 0,
     muted: false, skipSeconds: 20, sleepEndAt: 0, artwork: null,
     filter: 'all', screen: 'libraryScreen', sort: 'newest', search: '', renderedArtwork: undefined,
     renameUri: null, pendingConfirm: null, lastToastTimer: null, lastQueue: []
@@ -59,6 +60,22 @@
     }
     return list;
   }
+  function summaryTracks() {
+    return state.tracks.filter(t => Number(t.durationMs) >= 2400000);
+  }
+  function renderSummary() {
+    const list = summaryTracks();
+    $('summaryList').replaceChildren();
+    $('summaryCount').textContent = String(list.length);
+    $('summaryEmpty').classList.toggle('hidden', list.length !== 0);
+    list.forEach(track => $('summaryList').appendChild(makeTrackRow(track, false, true)));
+    const last = state.tracks.find(t => t.uri === state.summaryLastUri);
+    $('summaryResumeBtn').disabled = !last;
+    $('summaryResumeTitle').textContent = last
+      ? last.title + ' · ' + fmtTime(state.summaryPositionMs)
+      : 'لم يتم تشغيل ملخص بعد';
+  }
+
   function renderLibrary() {
     const list = sortedTracks();
     $('audioList').replaceChildren();
@@ -70,17 +87,17 @@
     $('searchInput').value = state.search;
     $('clearSearch').classList.toggle('hidden', !state.search);
     $('emptyState').classList.toggle('hidden', list.length !== 0);
-    list.forEach(track => $('audioList').appendChild(makeTrackRow(track, false)));
+    list.forEach(track => $('audioList').appendChild(makeTrackRow(track, false)));\n    renderSummary();
     renderFavoriteAction();
     renderMiniPlayer();
   }
-  function makeTrackRow(track, isTrash) {
+  function makeTrackRow(track, isTrash, isSummary = false) {
     const row = document.createElement('article');
     row.className = 'audio-row' + (track.uri === state.currentUri ? ' current' : '');
     const icon = document.createElement('div'); icon.className='track-icon'; icon.textContent='♫';
     const info = document.createElement('div'); info.className='track-info';
     const title = document.createElement('button'); title.className='track-title'; title.textContent=track.title || 'مقطع صوتي';
-    title.addEventListener('click', () => isTrash ? bridge('restore', track.uri) : play(track.uri));
+    title.addEventListener('click', () => isTrash ? bridge('restore', track.uri) : (isSummary ? playSummary(track.uri) : play(track.uri)));
     const meta = document.createElement('div'); meta.className='track-meta-line';
     if (!isTrash && Number(track.lastPositionMs)>500) {
       const resume=document.createElement('span'); resume.className='resume-chip'; resume.textContent='متابعة '+fmtTime(track.lastPositionMs); meta.appendChild(resume);
@@ -96,7 +113,7 @@
       add('استعادة',()=>bridge('restore',track.uri));
       add('حذف نهائي من الهاتف',()=>confirmAction('حذف نهائي','سيطلب Android موافقتك لحذف الملف الأصلي من الجهاز. لا يمكن التراجع بعد الموافقة.',()=>bridge('deletePermanently',track.uri)),true);
     } else {
-      add('تشغيل',()=>play(track.uri));
+      add('تشغيل',()=>isSummary ? playSummary(track.uri) : play(track.uri));
       add(track.favorite?'إزالة من المفضلة':'إضافة إلى المفضلة',()=>bridge('toggleFavorite',track.uri));
       add('مشاركة',()=>bridge('share',track.uri));
       add('تعديل الاسم',()=>openRename(track));
@@ -194,7 +211,7 @@
     if(screen!=='playerScreen' && state.fullscreen){state.fullscreen=false;bridge('setFullScreen',false);$('fullscreenBtn').classList.remove('active');}
     state.screen=screen;
     document.querySelector('.app-shell')?.classList.toggle('player-open', screen==='playerScreen');
-    ['libraryScreen','playerScreen','trashScreen'].forEach(id=>$(id).classList.toggle('active',id===screen));
+    ['libraryScreen','playerScreen','trashScreen','summaryScreen'].forEach(id=>$(id).classList.toggle('active',id===screen));
     document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.classList.toggle('active',b.dataset.screen===screen));
     $('bottomNav').classList.toggle('hidden',screen==='playerScreen' && window.innerHeight<540);
     renderMiniPlayer();
@@ -205,6 +222,13 @@
     bridge('play',uri,JSON.stringify(state.lastQueue));
     renderScreen('playerScreen');
   }
+  function playSummary(uri) {
+    const queue = summaryTracks();
+    state.summaryLastUri = uri;
+    bridge('playSummary', uri, JSON.stringify(queue.map(t => t.uri)));
+    renderScreen('playerScreen');
+  }
+
   function openRename(track) {
     state.renameUri=track.uri; $('renameInput').value=track.title||''; show('renameOverlay',true);
     setTimeout(()=>$('renameInput').focus(),120);
@@ -219,7 +243,7 @@
   }
   function callNativePosition(position){bridge('seekTo',String(Math.max(0,Math.floor(position))));}
 
-  window.onNativeLibrary = (items) => { state.tracks=Array.isArray(items)?items:[]; renderLibrary(); renderPlayer(); };
+  window.onNativeLibrary = (items) => { state.tracks=Array.isArray(items)?items:[]; renderLibrary(); renderSummary(); renderPlayer(); };
   window.onNativeTrash = (items) => { state.trash=Array.isArray(items)?items:[]; renderTrash(); };
   window.onNativePermission = (info) => {
     const granted=!!info?.audioGranted;
@@ -228,7 +252,7 @@
   };
   window.onNativePlayerState = (info) => {
     if(!info)return;
-    state.currentUri=info.currentUri||null;state.positionMs=Number(info.positionMs)||0;state.durationMs=Number(info.durationMs)||0;
+    state.currentUri=info.currentUri||null;state.positionMs=Number(info.positionMs)||0;state.durationMs=Number(info.durationMs)||0;\n    state.summaryLastUri=info.summaryLastUri||state.summaryLastUri;state.summaryPositionMs=Number(info.summaryPositionMs)||0;
     state.playing=!!info.playing;state.ready=!!info.ready;state.speed=Number(info.speed)||1;state.pitch=Number(info.pitch)||1;
     state.repeatOne=!!info.repeatOne;state.muted=!!info.muted;state.skipSeconds=Number(info.skipSeconds)||20;
     state.sleepEndAt=Number(info.sleepEndAt)||0;const previousSort=state.sort;state.sort=info.sort||state.sort;if(Object.prototype.hasOwnProperty.call(info,'artwork'))state.artwork=info.artwork||null;
@@ -261,7 +285,7 @@
   $('settingsDuplicates').addEventListener('click',()=>{show('settingsOverlay',false);$('duplicatesBtn').click();});
   $('trashBtn').addEventListener('click',()=>renderScreen('trashScreen'));
   $('settingsTrash').addEventListener('click',()=>{show('settingsOverlay',false);renderScreen('trashScreen');});
-  $('backFromTrash').addEventListener('click',()=>renderScreen('libraryScreen'));
+  $('backFromTrash').addEventListener('click',()=>renderScreen('libraryScreen'));\n  $('backFromSummary').addEventListener('click',()=>renderScreen('libraryScreen'));\n  $('summaryResumeBtn').addEventListener('click',()=>{if(state.summaryLastUri)playSummary(state.summaryLastUri);});
   $('emptyTrashBtn').addEventListener('click',()=>{if(!state.trash.length){toast('السلة فارغة.');return;}confirmAction('إفراغ سلة المهملات','سيطلب Android موافقتك لحذف الملفات الموجودة في السلة نهائياً من الهاتف.',()=>bridge('deleteAllTrash'));});
   $('backToLibrary').addEventListener('click',()=>renderScreen('libraryScreen'));
   document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.addEventListener('click',()=>renderScreen(b.dataset.screen)));
@@ -334,5 +358,5 @@
     card.replaceWith(details);
   });
 
-  renderLibrary();renderTrash();renderPlayer();
+  renderLibrary();renderSummary();renderTrash();renderPlayer();
 })();
