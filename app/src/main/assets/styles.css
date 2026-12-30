@@ -576,3 +576,408 @@ body, .screen, .player-screen {
 #trashScreen.active {
   z-index: 30 !important;
 }
+
+
+/* Velora responsive layout and gold-glass controls */
+:root {
+  --velora-gold: #f2cd78;
+  --velora-gold-soft: rgba(242,205,120,.20);
+  --velora-glass: rgba(8,15,34,.88);
+}
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: auto;
+  text-size-adjust: auto;
+}
+body, button, input, select {
+  font-family: system-ui, -apple-system, "Noto Sans Arabic", sans-serif;
+}
+button { min-width: 0; max-width: 100%; }
+.screen { min-width: 0; }
+.player-screen {
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: clamp(5px, 1.1dvh, 12px);
+  padding-left: clamp(8px, 3vw, 16px) !important;
+  padding-right: clamp(8px, 3vw, 16px) !important;
+}
+.player-screen .cover-card {
+  width: min(66vw, 28dvh, 300px);
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+#playerTitle {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  font-size: clamp(1rem, 4vw, 1.35rem);
+}
+.player-caption, .track-subtitle, .player-footer small {
+  overflow-wrap: anywhere;
+}
+.transport-controls {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  align-items: center;
+  gap: clamp(3px, 1.5vw, 10px);
+  width: 100%;
+}
+.transport {
+  min-width: 0 !important;
+  width: 100%;
+  padding: 5px 1px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.transport-disc {
+  width: clamp(34px, 10vw, 48px) !important;
+  height: clamp(34px, 10vw, 48px) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(14px, 4vw, 20px) !important;
+}
+.transport em {
+  font-size: clamp(9px, 2.5vw, 11px);
+  white-space: nowrap;
+}
+.player-footer {
+  display: grid !important;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 3px;
+  width: 100%;
+}
+.player-footer .footer-action {
+  min-width: 0;
+  padding: 4px 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.player-footer .footer-action span {
+  width: clamp(32px, 9vw, 42px);
+  height: clamp(32px, 9vw, 42px);
+  display: grid;
+  place-items: center;
+  font-size: clamp(15px, 4vw, 19px);
+}
+.player-footer small { font-size: clamp(8px, 2.3vw, 10px); }
+.track-meta-line { min-width: 0; }
+.audio-row { min-width: 0; gap: 8px !important; }
+.track-info { min-width: 0; }
+.track-title {
+  font-size: clamp(12px, 3.5vw, 14px) !important;
+  line-height: 1.45 !important;
+}
+.track-meta-line { font-size: clamp(9px, 2.8vw, 11px) !important; }
+
+/* Scrollbar on the opposite side (left) while keeping Arabic row direction */
+#audioList, .audio-list {
+  direction: ltr;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#audioList > *, .audio-list > * { direction: rtl; }
+
+/* Gold-to-black glass icons */
+.transport, .icon-button, .small-tool, .repeat-button,
+.footer-action span, .nav-item span {
+  color: #f3cf7c !important;
+  background: linear-gradient(160deg,
+    rgba(242,205,120,.30) 0%,
+    rgba(17,27,52,.92) 48%,
+    rgba(3,7,17,.98) 100%) !important;
+  border: 1px solid rgba(242,205,120,.42) !important;
+  box-shadow: inset 0 1px 5px rgba(255,235,180,.12),
+              0 5px 14px rgba(0,0,0,.38) !important;
+}
+#previousBtn, #nextBtn {
+  color: #f3cf7c !important;
+}
+#repeatBtn.active {
+  color: #171323 !important;
+  background: linear-gradient(145deg,#fff0a8,#f2c75e 55%,#a66a24) !important;
+  border-color: #ffe8a0 !important;
+  box-shadow: 0 0 12px rgba(255,205,80,.55),
+              inset 0 1px 4px rgba(255,255,255,.65) !important;
+}
+.bottom-nav, #bottomNav {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 5px;
+}
+.bottom-nav .nav-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.bottom-nav .nav-item span {
+  width: 34px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+.bottom-nav .nav-item small {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.nav-item.active span {
+  color: #fff0b0 !important;
+  border-color: rgba(255,220,130,.85) !important;
+  box-shadow: 0 0 10px rgba(242,205,120,.25) !important;
+}
+
+/* Settings sections collapsed by default */
+#settingsOverlay details.setting-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+#settingsOverlay .setting-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#settingsOverlay .setting-summary::-webkit-details-marker { display:none; }
+#settingsOverlay .setting-summary::after {
+  content: "＋";
+  color: var(--velora-gold);
+  font-size: 19px;
+  flex: 0 0 auto;
+}
+#settingsOverlay details[open] > .setting-summary::after { content:"−"; }
+#settingsOverlay details.setting-card > :not(summary) {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+#settingsOverlay details.setting-card > :last-child {
+  margin-bottom: 13px;
+}
+@media (max-height: 700px) {
+  .player-screen .cover-card { width: min(48vw, 21dvh, 220px); }
+  .player-screen { gap: 4px; }
+}
+@media (max-width: 360px) {
+  .transport-controls { gap: 2px; }
+  .transport em { font-size: 8px; }
+  .audio-row { padding: 8px !important; }
+}
+
+
+/* Velora charcoal library, right scrollbar and reliable cover layers */
+/* شاشة المكتبة فقط: فحمي داكن */
+#libraryScreen {
+  background: #191c21 !important;
+  color: #f2f2f2 !important;
+}
+#libraryScreen .audio-list,
+#libraryScreen #audioList {
+  direction: rtl !important;
+  background: #191c21 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+}
+#libraryScreen #audioList > *,
+#libraryScreen .audio-list > * {
+  direction: rtl !important;
+}
+#libraryScreen .audio-row {
+  background: linear-gradient(145deg,#292d33,#202329) !important;
+  border-color: rgba(190,195,205,.16) !important;
+}
+#libraryScreen .audio-row.current {
+  background: linear-gradient(145deg,#30343a,#24282e) !important;
+  border-color: rgba(190,195,205,.34) !important;
+}
+/* لا نغيّر لون أيقونات المقاطع داخل المكتبة */
+#libraryScreen .track-icon {
+  color: inherit;
+  filter: none;
+}
+/* شريط تمرير القائمة على اليمين */
+#libraryScreen #audioList::-webkit-scrollbar,
+#libraryScreen .audio-list::-webkit-scrollbar {
+  width: 5px;
+}
+#libraryScreen #audioList::-webkit-scrollbar-thumb,
+#libraryScreen .audio-list::-webkit-scrollbar-thumb {
+  background: rgba(170,178,190,.55);
+  border-radius: 999px;
+}
+
+/* منع تراكب صورة الغلاف مع الغلاف الافتراضي */
+#coverCard {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+#coverCard .cover-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+#coverCard #coverImage {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 1 !important;
+  display: block;
+}
+#coverCard #coverFallback {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#coverCard #coverFallback.hidden,
+#coverCard #coverImage.hidden {
+  display: none !important;
+}
+#coverCard .cover-actions {
+  position: absolute !important;
+  z-index: 5 !important;
+  inset-inline: 10px;
+  bottom: 10px;
+}
+#coverCard .cover-actions button {
+  position: relative;
+  z-index: 6;
+  touch-action: manipulation;
+}
+
+
+
+/* Velora visual refinement: charcoal library, unchanged library icons */
+#libraryScreen {
+  background: #191c22 !important;
+}
+
+#libraryScreen #audioList,
+#libraryScreen .audio-list {
+  direction: rtl !important;
+  background: #191c22 !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(218, 174, 91, .72) #20242b;
+}
+
+#libraryScreen #audioList::-webkit-scrollbar,
+#libraryScreen .audio-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+#libraryScreen #audioList::-webkit-scrollbar-track,
+#libraryScreen .audio-list::-webkit-scrollbar-track {
+  background: #20242b;
+  border-radius: 8px;
+}
+
+#libraryScreen #audioList::-webkit-scrollbar-thumb,
+#libraryScreen .audio-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d9b45e, #6d592e);
+  border-radius: 8px;
+}
+
+#libraryScreen .audio-row {
+  background: linear-gradient(145deg, #242932, #191d24) !important;
+  border-color: rgba(218, 174, 91, .16) !important;
+}
+
+/* Gold + navy glass controls: player screen only */
+#playerScreen .cover-actions button,
+#playerScreen .transport,
+#playerScreen .footer-action,
+#playerScreen .repeat-button,
+#playerScreen .time-jump-toggle,
+#playerScreen .player-top .icon-button,
+#playerScreen .back-button {
+  color: #f2d58a !important;
+  background:
+    linear-gradient(180deg,
+      rgba(17, 29, 61, .94) 0%,
+      rgba(23, 35, 67, .91) 48%,
+      rgba(174, 132, 53, .88) 100%) !important;
+  border: 1px solid rgba(239, 204, 125, .72) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.20),
+    inset 0 -8px 16px rgba(218,166,68,.16),
+    0 5px 16px rgba(0,0,0,.35),
+    0 0 12px rgba(218,174,91,.12) !important;
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+}
+
+#playerScreen .cover-actions button {
+  border-radius: 50% !important;
+}
+
+#playerScreen .transport-disc {
+  color: #ffe4a2 !important;
+  background: linear-gradient(155deg,
+    rgba(22, 37, 72, .98),
+    rgba(175, 132, 52, .94)) !important;
+  border: 1px solid rgba(245, 213, 143, .65) !important;
+  box-shadow: inset 0 1px 5px rgba(255,255,255,.18),
+              0 3px 10px rgba(0,0,0,.32) !important;
+}
+
+#playerScreen .transport.play-main,
+#playerScreen #playPauseBtn {
+  color: #10172a !important;
+  background: linear-gradient(155deg,
+    #ffe7a4 0%,
+    #d8ad51 58%,
+    #8b682d 100%) !important;
+  border: 1px solid rgba(255,239,194,.9) !important;
+  box-shadow: 0 7px 22px rgba(194,145,54,.32),
+              inset 0 1px 2px rgba(255,255,255,.5) !important;
+}
+
+#playerScreen .footer-action.active,
+#playerScreen .repeat-button.active {
+  color: #fff0bd !important;
+  border-color: #f2d58a !important;
+  box-shadow: 0 0 16px rgba(225,183,91,.34),
+              inset 0 0 12px rgba(225,183,91,.20) !important;
+}
+
+/* Player settings sheet: same gold/navy glass identity */
+#settingsOverlay .setting-card button,
+#settingsOverlay .reset-button,
+#settingsOverlay .manage-grid button {
+  border-color: rgba(225,185,96,.48);
+  background: linear-gradient(155deg,
+    rgba(20,32,62,.96),
+    rgba(115,83,39,.78));
+  color: #f2d58a;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.12),
+              0 4px 12px rgba(0,0,0,.22);
+}
+
+#settingsOverlay .setting-card button.active {
+  background: linear-gradient(155deg,#f4d88f,#a77b35) !important;
+  color: #10172a !important;
+  border-color: #fff0bd !important;
+}

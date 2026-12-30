@@ -57,6 +57,7 @@ class MainActivity : ComponentActivity() {
     private var activeTracks: List<AudioTrack> = emptyList()
     private var trashTracks: List<AudioTrack> = emptyList()
     private var activeQueue: List<AudioTrack> = emptyList()
+    private var loadedQueueUris: List<String> = emptyList()
     private var pendingPlayUri: String? = null
     private var pageReady = false
     private var artworkDirty = true
@@ -113,23 +114,35 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private val artworkLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) lifecycleScope.launch(Dispatchers.IO) {
-            val encoded = encodeArtwork(uri)
-            val saved = encoded?.let { value ->
-                runCatching {
-                    val bytes = Base64.decode(value.substringAfter(','), Base64.NO_WRAP)
-                    File(filesDir, "velora-cover.jpg").writeBytes(bytes)
-                    true
-                }.getOrDefault(false)
-            } ?: false
-            withContext(Dispatchers.Main) {
-                if (saved && encoded != null) {
-                    artworkData = encoded
-                    artworkDirty = true
-                    pushPlayerState()
-                    notifyWeb("تم حفظ صورة غلاف المشغل محلياً.")
-                } else notifyWeb("تعذر قراءة الصورة المختارة أو حفظها.")
+    private val artworkLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            runCatching {
+                contentResolver.takePersistableUriPermission(
+                    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            }
+            lifecycleScope.launch(Dispatchers.IO) {
+                val encoded = encodeArtwork(uri)
+                val saved = encoded?.let { value ->
+                    runCatching {
+                        val bytes = Base64.decode(value.substringAfter(','), Base64.NO_WRAP)
+                        File(filesDir, "velora-cover.jpg").writeBytes(bytes)
+                        true
+                    }.getOrDefault(false)
+                } ?: false
+
+                withContext(Dispatchers.Main) {
+                    if (saved && encoded != null) {
+                        artworkData = encoded
+                        artworkDirty = true
+                        pushPlayerState()
+                        notifyWeb("تم حفظ صورة الغلاف بنجاح.")
+                    } else {
+                        notifyWeb("تعذر قراءة الصورة أو حفظها. جرّب صورة أخرى.")
+                    }
+                }
             }
         }
     }
@@ -331,6 +344,7 @@ class MainActivity : ComponentActivity() {
         }
         val saved = queue[index].lastPositionMs.coerceAtLeast(0L)
         activeQueue = queue
+        loadedQueueUris = queue.map { it.uri }
         player.setMediaItems(mediaItems, index, saved)
         player.prepare()
         player.pause()
@@ -380,22 +394,33 @@ class MainActivity : ComponentActivity() {
         activeQueue = queue
         val selected = queue[index]
         val savedPosition = selected.lastPositionMs.coerceAtLeast(0L)
-        val mediaItems = queue.map { track ->
-            val metadata = MediaMetadata.Builder()
-                .setTitle(track.title)
-                .setArtist("Velora Player")
-                .setIsBrowsable(false)
-                .setIsPlayable(true)
-                .build()
-            MediaItem.Builder()
-                .setMediaId(track.uri)
-                .setUri(Uri.parse(track.uri))
-                .setMediaMetadata(metadata)
-                .build()
+        val requestedUris = queue.map { it.uri }
+
+        if (loadedQueueUris == requestedUris &&
+            player.mediaItemCount == requestedUris.size
+        ) {
+            // القائمة جاهزة: انتقل مباشرة دون إعادة إنشاء MediaItems أو prepare.
+            player.seekTo(index, savedPosition)
+        } else {
+            val mediaItems = queue.map { track ->
+                val metadata = MediaMetadata.Builder()
+                    .setTitle(track.title)
+                    .setArtist("Velora Player")
+                    .setIsBrowsable(false)
+                    .setIsPlayable(true)
+                    .build()
+                MediaItem.Builder()
+                    .setMediaId(track.uri)
+                    .setUri(Uri.parse(track.uri))
+                    .setMediaMetadata(metadata)
+                    .build()
+            }
+            player.setMediaItems(mediaItems, index, savedPosition)
+            loadedQueueUris = requestedUris
+            player.prepare()
         }
-        player.setMediaItems(mediaItems, index, savedPosition)
+
         player.repeatMode = if (repeatOne) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
-        player.prepare()
         player.play()
         preferences.edit().putString(KEY_LAST_TRACK, selected.uri).apply()
         pushPlayerState()
@@ -745,7 +770,13 @@ class MainActivity : ComponentActivity() {
             }
         }
         @JavascriptInterface fun openPermissionSettings() = runOnUiThread { openAppPermissionSettings() }
-        @JavascriptInterface fun selectArtwork() = runOnUiThread { artworkLauncher.launch("image/*") }
+        @JavascriptInterface fun selectArtwork() = runOnUiThread {
+            runCatching {
+                artworkLauncher.launch(arrayOf("image/*"))
+            }.onFailure {
+                notifyWeb("تعذر فتح معرض الصور: ${it.localizedMessage ?: "خطأ غير معروف"}")
+            }
+        }
         @JavascriptInterface fun clearArtwork() = runOnUiThread {
             artworkData = null
             artworkDirty = true

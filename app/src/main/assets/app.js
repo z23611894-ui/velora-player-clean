@@ -228,6 +228,12 @@
   $('emptyTrashBtn').addEventListener('click',()=>{if(!state.trash.length){toast('السلة فارغة.');return;}confirmAction('إفراغ سلة المهملات','سيطلب Android موافقتك لحذف الملفات الموجودة في السلة نهائياً من الهاتف.',()=>bridge('deleteAllTrash'));});
   $('backToLibrary').addEventListener('click',()=>renderScreen('libraryScreen'));
   document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.addEventListener('click',()=>renderScreen(b.dataset.screen)));
+  $('navFavorites').addEventListener('click',()=>{
+    state.filter='favorites';
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.filter==='favorites'));
+    renderLibrary();
+    renderScreen('libraryScreen');
+  });
   $('settingsBtn').addEventListener('click',requestSettings);$('playerSettingsBtn').addEventListener('click',requestSettings);$('playerSettingsBottom').addEventListener('click',requestSettings);$('navSettings').addEventListener('click',requestSettings);$('closeSettings').addEventListener('click',()=>show('settingsOverlay',false));
   $('playPauseBtn').addEventListener('click',()=>bridge('togglePlayPause'));
   $('miniPlay').addEventListener('click',()=>bridge('togglePlayPause'));
@@ -247,8 +253,18 @@
     if(duration>0&&target>duration){toast('الموضع يتجاوز مدة المقطع.');return;}
     callNativePosition(target);show('timeJumpPanel',false);
   });
-  $('coverEditBtn').addEventListener('click',()=>bridge('selectArtwork'));
-  $('coverRemoveBtn').addEventListener('click',()=>confirmAction('إزالة الغلاف','سيعود المشغل إلى الغلاف الافتراضي.',()=>bridge('clearArtwork')));
+  $('coverCard').addEventListener('click',e=>{
+    if(e.target.closest('.cover-actions')) return;
+    bridge('selectArtwork');
+  });
+  $('coverEditBtn').addEventListener('click',e=>{
+    e.stopPropagation();
+    bridge('selectArtwork');
+  });
+  $('coverRemoveBtn').addEventListener('click',e=>{
+    e.stopPropagation();
+    confirmAction('إزالة الغلاف','سيعود المشغل إلى الغلاف الافتراضي.',()=>bridge('clearArtwork'));
+  });
   $('fullscreenBtn').addEventListener('click',()=>{state.fullscreen=!state.fullscreen;bridge('setFullScreen',state.fullscreen);$('fullscreenBtn').classList.toggle('active',state.fullscreen);});
   $('speedSlider').addEventListener('input',e=>{$('speedValue').textContent=Number(e.target.value).toFixed(2)+'×';});
   $('speedSlider').addEventListener('change',e=>bridge('setSpeed',String(Number(e.target.value))));
@@ -266,5 +282,20 @@
   document.addEventListener('visibilitychange',()=>{/* Android lifecycle sends a fresh player snapshot when the app resumes. */});
   window.addEventListener('resize',()=>renderMiniPlayer());
   setInterval(renderSleep,1000);
+  // اجعل كل مجموعة إعدادات قابلة للطي، ومغلقة افتراضياً.
+  document.querySelectorAll('#settingsOverlay .setting-card').forEach(card=>{
+    if(card.tagName==='DETAILS') return;
+    const heading=card.querySelector(':scope > h3, :scope > .setting-line');
+    if(!heading) return;
+    const details=document.createElement('details');
+    details.className='setting-card';
+    const summary=document.createElement('summary');
+    summary.className='setting-summary';
+    summary.appendChild(heading);
+    details.appendChild(summary);
+    while(card.firstChild) details.appendChild(card.firstChild);
+    card.replaceWith(details);
+  });
+
   renderLibrary();renderTrash();renderPlayer();
 })();
