@@ -94,7 +94,7 @@
     groups.forEach((items, path) => {
       const b = document.createElement('button');
       b.className = 'audio-row folder-entry';
-      const name = path.replace(/\\/+$/, '').split('/').pop() || 'المجلد الرئيسي';
+      const name = String(path).split(/[\\/]/).filter(Boolean).pop() || 'مجلد';
       b.textContent = '▣  ' + name + ' · ' + items.length + ' ملف';
       b.addEventListener('click', () => {
         state.folderPath = path;
