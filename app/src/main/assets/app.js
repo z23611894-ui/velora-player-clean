@@ -6,7 +6,7 @@
     playing: false, ready: false, speed: 1, pitch: 1, repeatOne: false,
     summaryLastUri: null, summaryPositionMs: 0,
     muted: false, skipSeconds: 20, sleepEndAt: 0, artwork: null,
-    filter: 'all', screen: 'libraryScreen', sort: 'newest', search: '', renderedArtwork: undefined,
+    filter: 'all', folderPath: null, lastTrackUri: null, screen: 'libraryScreen', sort: 'newest', search: '', renderedArtwork: undefined,
     renameUri: null, pendingConfirm: null, lastToastTimer: null, lastQueue: []
   };
 
@@ -41,7 +41,7 @@
   const currentTrack = () => state.tracks.find(t => t.uri === state.currentUri) || state.trash.find(t => t.uri === state.currentUri) || null;
   const byteSort = (a,b) => (a.title || '').localeCompare(b.title || '', 'ar', {sensitivity:'base'});
   function sortedTracks() {
-    let list = state.tracks.filter(t => state.filter !== 'favorites' || t.favorite);
+    let list = state.tracks.filter(t => (state.filter !== 'favorites' || t.favorite) && (!state.folderPath || String(t.relativePath || '') === state.folderPath));
     if (state.search.trim()) list = list.filter(t => (t.title || '').toLocaleLowerCase().includes(state.search.trim().toLocaleLowerCase()));
     const date = key => Number(key) || 0;
     switch (state.sort) {
@@ -76,6 +76,37 @@
       : 'لم يتم تشغيل ملخص بعد';
   }
 
+  function renderLastResume() {
+    const track = state.tracks.find(t => t.uri === state.lastTrackUri);
+    show('resumeLastTrackBar', !!track);
+    if (track) $('resumeLastTrackBtn').textContent = 'متابعة آخر مقطع · ' + track.title;
+  }
+
+  function renderFolders() {
+    const root = $('foldersList');
+    root.replaceChildren();
+    const groups = new Map();
+    state.tracks.forEach(t => {
+      const path = String(t.relativePath || 'بدون مجلد');
+      if (!groups.has(path)) groups.set(path, []);
+      groups.get(path).push(t);
+    });
+    groups.forEach((items, path) => {
+      const b = document.createElement('button');
+      b.className = 'audio-row folder-entry';
+      const name = path.replace(/\\/+$/, '').split('/').pop() || 'المجلد الرئيسي';
+      b.textContent = '▣  ' + name + ' · ' + items.length + ' ملف';
+      b.addEventListener('click', () => {
+        state.folderPath = path;
+        state.filter = 'all';
+        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.filter === 'all'));
+        renderLibrary();
+        renderScreen('libraryScreen');
+      });
+      root.appendChild(b);
+    });
+  }
+
   function renderLibrary() {
     const list = sortedTracks();
     $('audioList').replaceChildren();
@@ -87,9 +118,11 @@
     $('searchInput').value = state.search;
     $('clearSearch').classList.toggle('hidden', !state.search);
     $('emptyState').classList.toggle('hidden', list.length !== 0);
-    list.forEach(track => $('audioList').appendChild(makeTrackRow(track, false)));\n    renderSummary();
+    list.forEach(track => $('audioList').appendChild(makeTrackRow(track, false)));
+    renderSummary();
     renderFavoriteAction();
     renderMiniPlayer();
+    renderLastResume();
   }
   function makeTrackRow(track, isTrash, isSummary = false) {
     const row = document.createElement('article');
@@ -211,7 +244,7 @@
     if(screen!=='playerScreen' && state.fullscreen){state.fullscreen=false;bridge('setFullScreen',false);$('fullscreenBtn').classList.remove('active');}
     state.screen=screen;
     document.querySelector('.app-shell')?.classList.toggle('player-open', screen==='playerScreen');
-    ['libraryScreen','playerScreen','trashScreen','summaryScreen'].forEach(id=>$(id).classList.toggle('active',id===screen));
+    ['libraryScreen','playerScreen','trashScreen','summaryScreen','foldersScreen'].forEach(id=>$(id).classList.toggle('active',id===screen));
     document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.classList.toggle('active',b.dataset.screen===screen));
     $('bottomNav').classList.toggle('hidden',screen==='playerScreen' && window.innerHeight<540);
     renderMiniPlayer();
@@ -252,12 +285,13 @@
   };
   window.onNativePlayerState = (info) => {
     if(!info)return;
-    state.currentUri=info.currentUri||null;state.positionMs=Number(info.positionMs)||0;state.durationMs=Number(info.durationMs)||0;\n    state.summaryLastUri=info.summaryLastUri||state.summaryLastUri;state.summaryPositionMs=Number(info.summaryPositionMs)||0;
+    state.currentUri=info.currentUri||null;state.positionMs=Number(info.positionMs)||0;state.durationMs=Number(info.durationMs)||0;state.lastTrackUri=info.lastTrackUri||state.lastTrackUri;
+    state.summaryLastUri=info.summaryLastUri||state.summaryLastUri;state.summaryPositionMs=Number(info.summaryPositionMs)||0;
     state.playing=!!info.playing;state.ready=!!info.ready;state.speed=Number(info.speed)||1;state.pitch=Number(info.pitch)||1;
     state.repeatOne=!!info.repeatOne;state.muted=!!info.muted;state.skipSeconds=Number(info.skipSeconds)||20;
     state.sleepEndAt=Number(info.sleepEndAt)||0;const previousSort=state.sort;state.sort=info.sort||state.sort;if(Object.prototype.hasOwnProperty.call(info,'artwork'))state.artwork=info.artwork||null;
     if(previousSort!==state.sort)renderLibrary();
-    renderPlayer();
+    renderPlayer();renderLastResume();
   };
   window.onNativeMessage = (message) => { $('duplicatesBtn').textContent='⧉ فحص التطابق'; toast(message); };
   window.onDuplicateProgress = (progress) => { if(progress?.total) $('duplicatesBtn').textContent=`${progress.done}/${progress.total}`; };
@@ -285,12 +319,16 @@
   $('settingsDuplicates').addEventListener('click',()=>{show('settingsOverlay',false);$('duplicatesBtn').click();});
   $('trashBtn').addEventListener('click',()=>renderScreen('trashScreen'));
   $('settingsTrash').addEventListener('click',()=>{show('settingsOverlay',false);renderScreen('trashScreen');});
-  $('backFromTrash').addEventListener('click',()=>renderScreen('libraryScreen'));\n  $('backFromSummary').addEventListener('click',()=>renderScreen('libraryScreen'));\n  $('summaryResumeBtn').addEventListener('click',()=>{if(state.summaryLastUri)playSummary(state.summaryLastUri);});
+  $('backFromTrash').addEventListener('click',()=>renderScreen('libraryScreen'));
+  $('backFromFolders').addEventListener('click',()=>renderScreen('libraryScreen'));
+  $('resumeLastTrackBtn').addEventListener('click',()=>{if(state.lastTrackUri)play(state.lastTrackUri);});
+  $('backFromSummary').addEventListener('click',()=>renderScreen('libraryScreen'));
+  $('summaryResumeBtn').addEventListener('click',()=>{if(state.summaryLastUri)playSummary(state.summaryLastUri);});
   $('emptyTrashBtn').addEventListener('click',()=>{if(!state.trash.length){toast('السلة فارغة.');return;}confirmAction('إفراغ سلة المهملات','سيطلب Android موافقتك لحذف الملفات الموجودة في السلة نهائياً من الهاتف.',()=>bridge('deleteAllTrash'));});
   $('backToLibrary').addEventListener('click',()=>renderScreen('libraryScreen'));
-  document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.addEventListener('click',()=>renderScreen(b.dataset.screen)));
+  document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.screen==='foldersScreen')renderFolders();renderScreen(b.dataset.screen);}));
   $('navFavorites').addEventListener('click',()=>{
-    state.filter='favorites';
+    state.folderPath=null;state.filter='favorites';
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.filter==='favorites'));
     renderLibrary();
     renderScreen('libraryScreen');

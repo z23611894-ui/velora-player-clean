@@ -729,6 +729,7 @@ class MainActivity : ComponentActivity() {
 
     private inner class VeloraBridge {
         @JavascriptInterface fun play(uri: String, orderedQueueJson: String) = runOnUiThread { playTrack(uri, orderedQueueJson) }
+        @JavascriptInterface fun playSummary(uri: String, orderedQueueJson: String) = runOnUiThread { playTrack(uri, orderedQueueJson) }
         @JavascriptInterface fun togglePlayPause() = runOnUiThread { controller?.let { if (it.isPlaying) it.pause() else it.play(); pushPlayerState() } }
         @JavascriptInterface fun next() = runOnUiThread { controller?.seekToNextMediaItem() }
         @JavascriptInterface fun previous() = runOnUiThread { controller?.seekToPreviousMediaItem() }

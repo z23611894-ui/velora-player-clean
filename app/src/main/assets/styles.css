@@ -251,71 +251,69 @@ button {
   font-size: 22px;
 }
 
-.library-tabs {
+
+/* جميع خيارات المكتبة في صف أفقي واحد */
+#libraryScreen .library-controls {
   display: flex;
-  gap: 8px;
-  margin: 10px 0;
-}
-
-.tab {
-  flex: 1;
-  min-height: 38px;
-  border-radius: 11px;
-  background: #20242a;
-  border: 1px solid var(--line);
-  color: #c5c8ce;
-}
-
-.tab.active {
-  color: #ffd09b;
-  border-color: rgba(237,135,59,.6);
-  background: linear-gradient(145deg,#29354a,#51321f);
-}
-
-.tools-row {
-  display: flex !important;
-  flex-flow: row nowrap !important;
+  flex-flow: row nowrap;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 3px 1px 8px;
+  padding: 5px 2px 9px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
-
-.tools-row::-webkit-scrollbar {
+#libraryScreen .library-controls::-webkit-scrollbar {
   display: none;
 }
-
+.library-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  flex-flow: row nowrap;
+  gap: 5px;
+  margin: 0;
+}
+.tab {
+  flex: 0 0 auto;
+  min-width: 66px;
+  min-height: 36px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.tools-row {
+  display: flex !important;
+  flex: 0 0 auto;
+  flex-flow: row nowrap !important;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  overflow: visible;
+  padding: 0;
+}
 .sort-wrap {
-  flex: 1 1 145px;
-  min-width: 125px;
+  flex: 0 0 118px;
+  width: 118px;
+  min-width: 118px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  color: var(--muted);
-  font-size: 10px;
+  gap: 2px;
+  font-size: 9px;
 }
-
 .sort-wrap select {
   width: 100%;
+  height: 36px;
   min-width: 0;
-  height: 37px;
-  color: var(--text);
-  background: #222832;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0 7px;
+  padding: 0 5px;
 }
-
 .small-tool {
   flex: 0 0 auto;
-  min-height: 37px;
-  padding: 0 10px;
+  min-height: 36px;
+  padding: 0 8px;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .list-heading {
@@ -382,7 +380,8 @@ button {
   background: linear-gradient(120deg,#303746,#34271f);
 }
 
-/* Orange glass music icon: orange from bottom to center, dark above */
+
+/* أيقونات صوتية برتقالية دون مركز أو ظل أسود */
 #libraryScreen .track-icon,
 #trashScreen .track-icon {
   flex: 0 0 46px;
@@ -392,18 +391,16 @@ button {
   place-items: center;
   border-radius: 14px;
   font-size: 25px;
-  color: #ffb36d !important;
-  background:
-    linear-gradient(180deg,
-      #26354b 0%,
-      #1c2a40 38%,
-      #a65325 72%,
-      #f49a4e 100%) !important;
-  border: 1px solid rgba(255,184,112,.65);
-  box-shadow: inset 0 1px 4px rgba(255,255,255,.2),
-              inset 0 -5px 9px rgba(0,0,0,.18),
-              0 3px 10px rgba(0,0,0,.35);
-  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  color: #fff !important;
+  background: linear-gradient(
+    180deg,
+    #ffad70 0%,
+    #ff741f 52%,
+    #f4510b 100%
+  ) !important;
+  border: 1px solid rgba(255,190,145,.55);
+  box-shadow: none !important;
+  text-shadow: none !important;
 }
 
 .track-info {
@@ -1281,4 +1278,50 @@ button,
 #summaryResumeTitle {
   color: #ffd0ad;
   font-size: 12px;
+}
+
+/* Velora navigation: five items in one row */
+.bottom-nav {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.bottom-nav .nav-item {
+  min-width: 0;
+  overflow: hidden;
+}
+.bottom-nav .nav-item small {
+  font-size: 9px;
+  white-space: nowrap;
+}
+.bottom-nav .nav-item span {
+  width: 29px;
+  height: 27px;
+}
+#foldersScreen .folder-entry {
+  width: 100%;
+  text-align: right;
+  justify-content: flex-start;
+  color: #fff;
+  background: linear-gradient(180deg,#ffad70,#ff741f 52%,#f4510b);
+}
+#resumeLastTrackBar {
+  position: fixed;
+  z-index: 75;
+  left: 12px;
+  right: 12px;
+  bottom: calc(70px + env(safe-area-inset-bottom,0px));
+}
+#resumeLastTrackBtn {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 13px;
+  color: #fff;
+  font-weight: 800;
+  background: linear-gradient(180deg,#ffad70,#ff741f 52%,#f4510b);
+}
+#libraryScreen {
+  padding-bottom: calc(145px + env(safe-area-inset-bottom,0px));
 }

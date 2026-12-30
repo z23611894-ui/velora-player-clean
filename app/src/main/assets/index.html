@@ -64,9 +64,20 @@
 
       </div>
 <div id="sleepBanner" class="sleep-banner hidden"><span>◷</span><span id="sleepText">مؤقت النوم نشط</span><button id="cancelSleepBtn">إلغاء</button></div>
+      <div id="resumeLastTrackBar" class="resume-last-track hidden">
+        <button id="resumeLastTrackBtn">متابعة آخر مقطع</button>
+      </div>
       <div class="list-heading"><span>المقاطع الصوتية</span><span id="visibleCount">0 ملف</span></div>
       <div id="audioList" class="audio-list"></div>
       <div id="emptyState" class="empty-state hidden"><div class="empty-disc">♫</div><h3>لا توجد مقاطع هنا</h3><p>عند منح الإذن ستظهر كل ملفات الصوت التي يتيحها نظام Android.</p><button class="outline-button" id="emptyPermissionBtn">فحص الإذن</button></div>
+    </main>
+
+    <main id="foldersScreen" class="screen">
+      <div class="subpage-heading">
+        <button class="back-button" id="backFromFolders">‹ المكتبة</button>
+        <div><div class="eyebrow">تنظيم الملفات</div><h1>المجلدات</h1></div>
+      </div>
+      <div id="foldersList" class="audio-list"></div>
     </main>
 
     <main id="summaryScreen" class="screen">
@@ -128,7 +139,13 @@
       <div id="trashEmpty" class="empty-state"><div class="empty-disc">⌫</div><h3>السلة فارغة</h3><p>الملفات التي تنقلها من المكتبة تظهر هنا.</p></div>
     </main>
 
-    <nav class="bottom-nav" id="bottomNav"><button class="nav-item active" data-screen="libraryScreen"><span>♫</span><small>المكتبة</small></button><button class="nav-item" id="navFavorites"><span>☆</span><small>المفضلة</small></button><button class="nav-item" data-screen="summaryScreen"><span>◷</span><small>الملخصات</small></button><button class="nav-item" id="navSettings"><span>⚙</span><small>الإعدادات</small></button></nav>
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-screen="libraryScreen"><span>♫</span><small>المكتبة</small></button>
+      <button class="nav-item" data-screen="foldersScreen"><span>▣</span><small>المجلدات</small></button>
+      <button class="nav-item" id="navFavorites"><span>☆</span><small>المفضلة</small></button>
+      <button class="nav-item" data-screen="summaryScreen"><span>◷</span><small>الملخصات</small></button>
+      <button class="nav-item" id="navSettings"><span>⚙</span><small>الإعدادات</small></button>
+    </nav>
 
     <div id="miniPlayer" class="mini-player hidden"><button id="miniPlay" class="mini-play">▶</button><button id="miniOpen" class="mini-info"><b id="miniTitle">آخر مقطع</b><small id="miniSubtitle">اضغط للمتابعة من موضعك المحفوظ</small></button><div class="mini-meter"><i id="miniMeterFill"></i></div></div>
   </div>
