@@ -439,3 +439,21 @@ function getLastSummaryTrack() {
   try { renderTrash(); } catch(e) { console.error('renderTrash:', e); }
   try { renderPlayer(); } catch(e) { console.error('renderPlayer:', e); }
 })();
+
+
+document.addEventListener('click', (ev) => {
+  const row = ev.target.closest('#summaryList [data-uri], #summaryList .track-row, #summaryScreen [data-uri], #summaryScreen .track-row');
+  if (row) {
+    const uri = row.dataset.uri || row.dataset.url || '';
+    const title = (row.querySelector('.track-title, b, strong')?.textContent || 'آخر ملخص').trim();
+    try { localStorage.setItem('velora_last_source', 'summaryScreen'); } catch (_) {}
+    if (uri) { try { localStorage.setItem('velora_last_summary_track', JSON.stringify({ uri, title })); } catch (_) {} }
+  }
+  const backBtn = ev.target.closest('#backFromPlayer, #backToLibrary, .back-btn');
+  if (backBtn && localStorage.getItem('velora_last_source') === 'summaryScreen' && backBtn.id !== 'backFromSummary') {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    localStorage.setItem('velora_last_source', 'libraryScreen');
+    renderScreen('summaryScreen');
+  }
+}, true);
