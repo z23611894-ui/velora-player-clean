@@ -1,3 +1,18 @@
+
+const SUMMARY_LAST_KEY = 'velora_last_summary_track';
+let lastOpenedSource = localStorage.getItem('velora_last_source') || 'libraryScreen';
+function setOpenedSource(screenId) {
+  lastOpenedSource = screenId;
+  try { localStorage.setItem('velora_last_source', screenId); } catch (_) {}
+}
+function saveLastSummaryTrack(track) {
+  if (!track) return;
+  try { localStorage.setItem(SUMMARY_LAST_KEY, JSON.stringify(track)); } catch (_) {}
+}
+function getLastSummaryTrack() {
+  try { return JSON.parse(localStorage.getItem(SUMMARY_LAST_KEY) || 'null'); } catch (_) { return null; }
+}
+
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -7,7 +22,7 @@
     summaryLastUri: null, summaryPositionMs: 0,
     muted: false, skipSeconds: 20, sleepEndAt: 0, artwork: null,
     filter: 'all', folderPath: null, lastTrackUri: null, screen: 'libraryScreen', sort: 'newest', search: '', renderedArtwork: undefined,
-    renameUri: null, pendingConfirm: null, lastToastTimer: null, lastQueue: []
+    renameUri: null, pendingConfirm: null, lastToastTimer: null, lastQueue: [], returnScreen: 'libraryScreen'
   };
 
   const bridge = (name, ...args) => {
@@ -250,12 +265,14 @@
     renderMiniPlayer();
   }
   function play(uri) {
+    if (state.screen !== 'playerScreen') state.returnScreen = state.screen;
     const queue=sortedTracks();
     state.lastQueue=queue.map(t=>t.uri);
     bridge('play',uri,JSON.stringify(state.lastQueue));
     renderScreen('playerScreen');
   }
   function playSummary(uri) {
+    if (state.screen !== 'playerScreen') state.returnScreen = 'summaryScreen';
     const queue = summaryTracks();
     state.summaryLastUri = uri;
     bridge('playSummary', uri, JSON.stringify(queue.map(t => t.uri)));
@@ -301,7 +318,10 @@
     if(!$('confirmOverlay').classList.contains('hidden')){closeConfirm();return true;}
     if(state.screen!=='libraryScreen'){
       if(state.fullscreen){state.fullscreen=false;bridge('setFullScreen',false);$('fullscreenBtn').classList.remove('active');}
-      renderScreen('libraryScreen');return true;
+      const destination = state.screen === 'playerScreen'
+        ? (state.returnScreen || 'libraryScreen')
+        : 'libraryScreen';
+      renderScreen(destination);return true;
     }
     return false;
   };
@@ -325,7 +345,7 @@
   $('backFromSummary').addEventListener('click',()=>renderScreen('libraryScreen'));
   $('summaryResumeBtn').addEventListener('click',()=>{if(state.summaryLastUri)playSummary(state.summaryLastUri);});
   $('emptyTrashBtn').addEventListener('click',()=>{if(!state.trash.length){toast('السلة فارغة.');return;}confirmAction('إفراغ سلة المهملات','سيطلب Android موافقتك لحذف الملفات الموجودة في السلة نهائياً من الهاتف.',()=>bridge('deleteAllTrash'));});
-  $('backToLibrary').addEventListener('click',()=>renderScreen('libraryScreen'));
+  $('backToLibrary').addEventListener('click',()=>renderScreen(state.returnScreen || 'libraryScreen'));
   document.querySelectorAll('.nav-item[data-screen]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.screen==='foldersScreen')renderFolders();renderScreen(b.dataset.screen);}));
   $('navFavorites').addEventListener('click',()=>{
     state.folderPath=null;state.filter='favorites';
@@ -336,7 +356,9 @@
   $('settingsBtn').addEventListener('click',requestSettings);$('playerSettingsBtn').addEventListener('click',requestSettings);$('playerSettingsBottom').addEventListener('click',requestSettings);$('navSettings').addEventListener('click',requestSettings);$('closeSettings').addEventListener('click',()=>show('settingsOverlay',false));
   $('playPauseBtn').addEventListener('click',()=>bridge('togglePlayPause'));
   $('miniPlay').addEventListener('click',()=>bridge('togglePlayPause'));
-  $('miniOpen').addEventListener('click',()=>renderScreen('playerScreen'));
+  $('miniPrevious').addEventListener('click',()=>bridge('previous'));
+  $('miniNext').addEventListener('click',()=>bridge('next'));
+  $('miniOpen').addEventListener('click',()=>{state.returnScreen=state.screen;renderScreen('playerScreen');});
   $('nextBtn').addEventListener('click',()=>bridge('next'));$('previousBtn').addEventListener('click',()=>bridge('previous'));
   $('rewindBtn').addEventListener('click',()=>bridge('seekBy',String(-state.skipSeconds)));
   $('forwardBtn').addEventListener('click',()=>bridge('seekBy',String(state.skipSeconds)));

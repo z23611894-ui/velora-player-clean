@@ -28,6 +28,7 @@
     </section>
 
     <main id="libraryScreen" class="screen active">
+      <div class="library-sticky">
       <div class="headline-row">
         <div><div class="eyebrow">مجموعتك الشخصية</div><h1>مكتبة الصوت</h1><p class="subline" id="libraryCount">جارٍ فحص الملفات…</p></div>
         <div class="hero-orb"><span>♫</span></div>
@@ -61,7 +62,6 @@
         <button class="small-tool" id="duplicatesBtn"><span>⧉</span> فحص التطابق</button>
         <button class="small-tool trash-shortcut" id="trashBtn"><span>⌫</span> السلة</button>
       </div>
-
       </div>
 <div id="sleepBanner" class="sleep-banner hidden"><span>◷</span><span id="sleepText">مؤقت النوم نشط</span><button id="cancelSleepBtn">إلغاء</button></div>
       <div id="resumeLastTrackBar" class="resume-last-track hidden">
@@ -147,7 +147,19 @@
       <button class="nav-item" id="navSettings"><span>⚙</span><small>الإعدادات</small></button>
     </nav>
 
-    <div id="miniPlayer" class="mini-player hidden"><button id="miniPlay" class="mini-play">▶</button><button id="miniOpen" class="mini-info"><b id="miniTitle">آخر مقطع</b><small id="miniSubtitle">اضغط للمتابعة من موضعك المحفوظ</small></button><div class="mini-meter"><i id="miniMeterFill"></i></div></div>
+    <div id="miniPlayer" class="mini-player hidden">
+      <div class="mini-mark">♫</div>
+      <button id="miniOpen" class="mini-info">
+        <b id="miniTitle">آخر مقطع</b>
+        <small id="miniSubtitle">آخر مقطع صوتي</small>
+      </button>
+      <div class="mini-controls">
+        <button id="miniPrevious" aria-label="المقطع السابق">|◀</button>
+        <button id="miniPlay" class="mini-play" aria-label="تشغيل وإيقاف مؤقت">▶</button>
+        <button id="miniNext" aria-label="المقطع التالي">▶|</button>
+      </div>
+      <div class="mini-meter"><i id="miniMeterFill"></i></div>
+    </div>
   </div>
 
   <div id="settingsOverlay" class="overlay hidden">

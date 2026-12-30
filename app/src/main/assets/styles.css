@@ -395,8 +395,8 @@ button {
   background: linear-gradient(
     180deg,
     #ffad70 0%,
-    #ff741f 52%,
-    #f4510b 100%
+    #b87a24 52%,
+    #8a5614 100%
   ) !important;
   border: 1px solid rgba(255,190,145,.55);
   box-shadow: none !important;
@@ -1213,8 +1213,8 @@ button {
 /* Velora: bright orange gradient theme */
 :root {
   --velora-orange-top: #ff9b55;
-  --velora-orange-mid: #ff741f;
-  --velora-orange-bottom: #f4510b;
+  --velora-orange-mid: #b87a24;
+  --velora-orange-bottom: #8a5614;
 }
 
 .mini-player,
@@ -1224,8 +1224,8 @@ button {
   background: linear-gradient(
     180deg,
     #ff9b55 0%,
-    #ff741f 48%,
-    #f4510b 100%
+    #b87a24 48%,
+    #8a5614 100%
   ) !important;
   color: #fff !important;
   border: 1px solid rgba(255,255,255,.2);
@@ -1238,7 +1238,7 @@ button.active,
   background: linear-gradient(
     180deg,
     #ff9b55,
-    #f4510b
+    #8a5614
   ) !important;
   color: #fff !important;
 }
@@ -1265,7 +1265,7 @@ button,
   border: 1px solid rgba(255,140,70,.28);
 }
 .summary-resume-panel button {
-  background: linear-gradient(180deg,#ff9b55,#ff741f 52%,#f4510b);
+  background: linear-gradient(180deg,#ff9b55,#b87a24 52%,#8a5614);
   color: #fff;
   border: 0;
   border-radius: 14px;
@@ -1304,7 +1304,7 @@ button,
   text-align: right;
   justify-content: flex-start;
   color: #fff;
-  background: linear-gradient(180deg,#ffad70,#ff741f 52%,#f4510b);
+  background: linear-gradient(180deg,#ffad70,#b87a24 52%,#8a5614);
 }
 #resumeLastTrackBar {
   position: fixed;
@@ -1320,7 +1320,7 @@ button,
   border-radius: 13px;
   color: #fff;
   font-weight: 800;
-  background: linear-gradient(180deg,#ffad70,#ff741f 52%,#f4510b);
+  background: linear-gradient(180deg,#ffad70,#b87a24 52%,#8a5614);
 }
 #libraryScreen {
   padding-bottom: calc(145px + env(safe-area-inset-bottom,0px));
@@ -1768,3 +1768,76 @@ html, body,
   background: linear-gradient(180deg,#d99b52,#5a3016) !important;
 }
 
+/* === Velora Unified Gold-Navy Theme (Clean) === */
+:root {
+  --bg-main: #07090e;
+  --surface-card: #0e121b;
+  --surface-elevated: #141a26;
+  --gold-light: #f3d27a;
+  --gold-mid: #d49b35;
+  --gold-deep: #7c4b0e;
+  --text-main: #f4f4f6;
+  --text-muted: #9ba3b4;
+}
+
+body, .screen, #foldersScreen, #summaryScreen, #libraryScreen, #playerScreen {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+.folder-card, .folder-row, .track-card, .audio-row, .summary-card, .setting-card {
+  background: linear-gradient(180deg, #121722 0%, #0d111a 100%) !important;
+  border: 1px solid rgba(243, 210, 122, 0.16) !important;
+  color: var(--text-main) !important;
+}
+
+.folder-icon, .track-icon, .audio-badge, .more-btn, .menu-dots,
+.nav-item.active .nav-icon, .tab.active {
+  background: linear-gradient(145deg, #d7964c 0%, #9b5b2a 55%, #5b3117 100%) !important;
+  color: #ffffff !important;
+}
+
+.list-jump-fab, #jumpTopBtn, #jumpBottomBtn {
+  background: linear-gradient(145deg, #1b2232 0%, #0d111a 100%) !important;
+  border: 1px solid rgba(243, 210, 122, 0.35) !important;
+  color: var(--gold-light) !important;
+  opacity: 0.78;
+}
+
+#resumeLastTrackBar, .mini-player {
+  background: linear-gradient(180deg, #141a26 0%, #0c1018 100%) !important;
+  border: 1px solid rgba(212, 155, 53, 0.35) !important;
+  color: var(--text-main) !important;
+}
+
+/* === Summary Last Track Button === */
+#summaryScreen .summary-resume-btn {
+  width: calc(100% - 24px);
+  margin: 10px 12px 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(243, 210, 122, 0.35);
+  background: linear-gradient(145deg, #1b2232 0%, #0d111a 100%);
+  color: #f4f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: right;
+}
+#summaryScreen .summary-resume-badge {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #12100c;
+  background: linear-gradient(145deg, #f3d27a 0%, #d7964c 55%, #8a5614 100%);
+}
+#summaryScreen .summary-resume-title {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
