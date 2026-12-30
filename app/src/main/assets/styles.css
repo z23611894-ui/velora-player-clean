@@ -1325,3 +1325,47 @@ button,
 #libraryScreen {
   padding-bottom: calc(145px + env(safe-area-inset-bottom,0px));
 }
+
+/* Velora touch recovery */
+html, body, .app-shell {
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+.screen.active,
+.topbar,
+.top-actions,
+.bottom-nav,
+.bottom-nav *,
+button,
+input,
+select,
+audio,
+.row-menu,
+.overlay:not(.hidden) {
+  pointer-events: auto !important;
+}
+
+.screen.active {
+  isolation: auto !important;
+}
+
+.brand-lockup,
+.brand-mark,
+.hero-orb,
+.search-icon,
+.eyebrow,
+.list-heading,
+.track-art,
+.track-meta {
+  pointer-events: none;
+}
+
+#resumeLastTrackBar {
+  pointer-events: none !important;
+}
+
+#resumeLastTrackBar button {
+  pointer-events: auto !important;
+}
+

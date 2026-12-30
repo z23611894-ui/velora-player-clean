@@ -396,5 +396,24 @@
     card.replaceWith(details);
   });
 
-  renderLibrary();renderSummary();renderTrash();renderPlayer();
+  window.addEventListener('error', e => {
+    const el = document.getElementById('toast');
+    if (el) {
+      el.textContent = 'خطأ في تشغيل الواجهة: ' + (e.message || 'JavaScript');
+      el.classList.add('visible');
+    }
+  });
+
+  window.addEventListener('unhandledrejection', e => {
+    const el = document.getElementById('toast');
+    if (el) {
+      el.textContent = 'تعذر إكمال عملية في الواجهة.';
+      el.classList.add('visible');
+    }
+  });
+
+  try { renderLibrary(); } catch(e) { console.error('renderLibrary:', e); }
+  try { renderSummary(); } catch(e) { console.error('renderSummary:', e); }
+  try { renderTrash(); } catch(e) { console.error('renderTrash:', e); }
+  try { renderPlayer(); } catch(e) { console.error('renderPlayer:', e); }
 })();
