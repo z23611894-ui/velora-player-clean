@@ -1853,9 +1853,9 @@ body, .screen, #foldersScreen, #summaryScreen, #libraryScreen, #playerScreen {
   padding-top: 4px;
   padding-bottom: 4px;
 }
-.sheet, .dialog-card, .modal, .overlay {
+.sheet, .modal, .overlay {
   pointer-events: none;
 }
-.sheet.open, .sheet.active, .dialog-card.open, .dialog-card.active, .modal.open, .overlay.active {
+.sheet.open, .sheet.active, .modal.open, .overlay.active {
   pointer-events: auto;
 }

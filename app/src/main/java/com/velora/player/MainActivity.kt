@@ -21,6 +21,8 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebChromeClient
+import android.webkit.ConsoleMessage
 import androidx.activity.ComponentActivity
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -195,7 +197,7 @@ class MainActivity : ComponentActivity() {
 
         webView = WebView(this).apply {
             settings.javaScriptEnabled = true
-            settings.domStorageEnabled = false
+            settings.domStorageEnabled = true
             settings.blockNetworkLoads = true
             settings.allowFileAccess = false
             settings.allowContentAccess = false
@@ -204,7 +206,28 @@ class MainActivity : ComponentActivity() {
             settings.javaScriptCanOpenWindowsAutomatically = false
             settings.setSupportMultipleWindows(false)
             addJavascriptInterface(VeloraBridge(), "Velora")
+            webChromeClient = object : WebChromeClient() {
+                override fun onConsoleMessage(message: ConsoleMessage): Boolean {
+                    android.util.Log.e(
+                        "VeloraWeb",
+                        "${message.message()} | line ${message.lineNumber()} | ${message.sourceId()}"
+                    )
+                    return true
+                }
+            }
+
             webViewClient = object : WebViewClient() {
+                override fun onReceivedError(
+                    view: WebView,
+                    request: WebResourceRequest,
+                    error: android.webkit.WebResourceError
+                ) {
+                    android.util.Log.e(
+                        "VeloraWeb",
+                        "LOAD ERROR: ${request.url} | ${error.description}"
+                    )
+                }
+
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
                     assetLoader.shouldInterceptRequest(request.url)
 

@@ -1,6 +1,7 @@
 
 const SUMMARY_LAST_KEY = 'velora_last_summary_track';
-let lastOpenedSource = localStorage.getItem('velora_last_source') || 'libraryScreen';
+let lastOpenedSource = 'libraryScreen';
+try { lastOpenedSource = localStorage.getItem('velora_last_source') || 'libraryScreen'; } catch (_) {}
 function setOpenedSource(screenId) {
   lastOpenedSource = screenId;
   try { localStorage.setItem('velora_last_source', screenId); } catch (_) {}
@@ -454,6 +455,6 @@ document.addEventListener('click', (ev) => {
     ev.preventDefault();
     ev.stopImmediatePropagation();
     localStorage.setItem('velora_last_source', 'libraryScreen');
-    renderScreen('summaryScreen');
+    window.veloraBack?.();
   }
 }, true);
